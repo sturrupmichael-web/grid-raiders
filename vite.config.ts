@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         host: 'index.html',
         play: 'play.html',
+        sim: 'sim.html',
       },
     },
   },

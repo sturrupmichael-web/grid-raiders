@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Raiders: room simulator</title>
+    <meta name="claude:search" content="Grid Raiders room simulator: the host lobby screen beside three simulated phone controllers, all connected through an in-memory network. Join with a room code, pick a name and colour, refresh a phone to rejoin its seat, and start the game. A test harness for a Jackbox-style party game." />
+  </head>
+  <body class="sim">
+    <div class="sim-bar">
+      <b>Room simulator</b>
+      <span>The big screen and three phones talk over a fake in-browser network. The real game uses Supabase.</span>
+    </div>
+    <div class="sim-grid">
+      <div class="sim-host" id="host"></div>
+      <div class="sim-phones" id="phones"></div>
+    </div>
+    <script type="module" src="./src/sim/main.ts"></script>
+  </body>
+</html>

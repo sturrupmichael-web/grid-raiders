@@ -7,6 +7,16 @@
     <meta name="claude:search" content="Grid Raiders hot-seat prototype: a simultaneous-turn treasure raiding board game on a 9x9 grid. Players secretly pick move, attack, guard or set trap, then every order resolves at once in an animated reveal with clashes, knockbacks, traps and coins. Like a tiny, fast Diplomacy party game." />
   </head>
   <body>
+    <section class="home" id="home">
+      <h1>Grid Raiders</h1>
+      <p data-tag></p>
+      <div class="row">
+        <button class="btn primary" data-host>Host a game</button>
+        <button class="btn" data-hotseat>Hot-seat on this screen</button>
+      </div>
+    </section>
+    <div id="lobby" hidden></div>
+    <div id="hotseat" hidden>
     <header>
       <h1>Grid Raiders</h1>
       <span class="round" id="round"></span>
@@ -41,6 +51,7 @@
         </div>
       </aside>
     </main>
+    </div>
     <div class="overlay" id="overlay" hidden></div>
     <script type="module" src="./src/host/main.ts"></script>
   </body>

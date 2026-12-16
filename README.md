@@ -7,7 +7,7 @@ A party game for 2–8 players. Everyone plans moves in secret on their phones, 
 ```sh
 npm install
 npm test          # Vitest
-npm run dev       # host at /, phone controller at /play.html
+npm run dev       # host at /, phone controller at /play.html, room simulator at /sim.html
 npm run build     # static files in dist/, all paths relative
 ```
 
@@ -21,7 +21,12 @@ src/core/               pure game logic (no DOM, no network)
   resolveTurn.ts        resolveTurn(state, orders, rngSeed) -> { newState, events }
   types.ts              GameState, Order, GameEvent
   publicView.ts         strips hidden traps before anything is broadcast
+src/net/                rooms over Supabase Realtime (or an in-memory bus for tests)
+  hostRoom.ts           seats, tokens, validation of every phone message
+  phoneClient.ts        join, reconnect via a seat token in localStorage
+src/ui/                 host lobby and phone screens, mountable anywhere
 src/config/theme.ts     every string, color, shape and art key (reskin here)
+src/config/network.ts   Supabase URL and publishable key
 tests/core/             Vitest
 ```
 
@@ -44,3 +49,10 @@ Tunable values live in `state.rules` (`src/core/rules.ts`).
 7. The game ends after `maxRounds` or when someone reaches `goldTarget`. Ties share the win.
 
 Each event carries a `phase` (`intent`, `attack`, `move`, `trap`, `loot`, `bank`, `end`) for staging the reveal. Run events through `publicEvents()` before showing them on the TV.
+
+## Networking
+
+- Channels per room: `grid-raiders:CODE:host` (phones post, only the host listens), `grid-raiders:CODE:lobby` (host broadcasts lobby/public state, everyone tracks presence), `grid-raiders:CODE:to:CLIENT` (host to one phone).
+- Phones post to the host with Realtime's REST broadcast, so they never subscribe to the channel that carries other players' orders.
+- Each seat gets a secret token. The host only accepts a message if the token, the client id and the client's live presence all match.
+- No database tables are used. Hardening for later: Realtime Authorization (private channels) so a hand-crafted client can't listen on the host inbox.
