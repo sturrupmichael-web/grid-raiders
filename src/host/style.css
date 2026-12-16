@@ -101,3 +101,4 @@ label.check input { width: 20px; height: 20px; }
 
 @media (prefers-reduced-motion: reduce) { .banner { transition: none; } }
 .board { width: min(100%, calc(100vh - 100px)); width: min(100%, calc(100dvh - 100px)); min-width: min(100%, 320px); justify-self: center; }
+[hidden] { display: none !important; }

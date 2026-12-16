@@ -1,0 +1,16 @@
+body.sim { background: #0a151c; }
+.sim-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; padding: 12px 20px; color: var(--muted); font-size: 14px; }
+.sim-bar b { color: var(--gold); font-size: 16px; }
+.sim-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr); gap: 16px; padding: 0 16px 16px; align-items: start; }
+@media (max-width: 1100px) { .sim-grid { grid-template-columns: minmax(0, 1fr); } }
+.sim-host { border-radius: 20px; background: var(--bg); border: 2px solid var(--line); }
+.sim-host.lobby { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 16px; }
+.sim-host .code span { font-size: clamp(44px, 6vw, 84px); }
+.sim-phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.sim-phone { border: 8px solid #26343c; border-radius: 34px; background: var(--bg); overflow: hidden; height: 600px; display: flex; flex-direction: column; }
+.sim-phone-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; background: #26343c; font-size: 13px; color: var(--muted); font-weight: 800; }
+.sim-refresh { font: inherit; font-size: 13px; border: 0; border-radius: 8px; background: #3a4c56; color: var(--ink); padding: 6px 10px; min-height: 32px; cursor: pointer; }
+.sim-screen { flex: 1; overflow: auto; }
+.sim-screen.phone { padding: 16px; max-width: none; }
+.sim-screen .phone h1, .sim-screen.phone h1 { font-size: 32px; }
+.sim-screen.phone .code-input { font-size: 36px; }

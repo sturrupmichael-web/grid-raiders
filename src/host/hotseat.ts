@@ -20,6 +20,7 @@ import {
 } from '../core';
 import { theme, type PlayerLook } from '../config/theme';
 import { MAP_9, mapFor } from '../config/maps';
+import { drawShape } from '../ui/token';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -81,44 +82,6 @@ const cy = (p: Pos) => (p.y + 0.5) * tile;
 function roundRect(x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
-}
-
-function drawShape(c: CanvasRenderingContext2D, shape: PlayerLook['shape'], x: number, y: number, r: number) {
-  c.beginPath();
-  const poly = (n: number, rot: number, rr = r) => {
-    for (let i = 0; i < n; i++) {
-      const a = rot + (i * 2 * Math.PI) / n;
-      c[i ? 'lineTo' : 'moveTo'](x + rr * Math.cos(a), y + rr * Math.sin(a));
-    }
-    c.closePath();
-  };
-  switch (shape) {
-    case 'circle': c.arc(x, y, r * 0.85, 0, Math.PI * 2); break;
-    case 'square': c.rect(x - r * 0.75, y - r * 0.75, r * 1.5, r * 1.5); break;
-    case 'triangle': poly(3, -Math.PI / 2, r * 1.05); break;
-    case 'diamond': poly(4, 0, r); break;
-    case 'hexagon': poly(6, 0, r * 0.9); break;
-    case 'star':
-      for (let i = 0; i < 10; i++) {
-        const a = -Math.PI / 2 + (i * Math.PI) / 5;
-        const rr = i % 2 ? r * 0.45 : r;
-        c[i ? 'lineTo' : 'moveTo'](x + rr * Math.cos(a), y + rr * Math.sin(a));
-      }
-      c.closePath();
-      break;
-    case 'cross': {
-      const a = r * 0.32;
-      c.rect(x - r * 0.9, y - a, r * 1.8, a * 2);
-      c.rect(x - a, y - r * 0.9, a * 2, r * 1.8);
-      break;
-    }
-    case 'ring':
-      c.arc(x, y, r * 0.85, 0, Math.PI * 2);
-      c.moveTo(x + r * 0.45, y);
-      c.arc(x, y, r * 0.45, 0, Math.PI * 2, true);
-      break;
-  }
-  c.fill('evenodd');
 }
 
 function drawCoin(x: number, y: number, r: number, label?: string) {

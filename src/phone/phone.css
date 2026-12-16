@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap');
+:root { color-scheme: dark; --bg: #0f1d26; --panel: #172a36; --line: #2a4352; --ink: #f3ead8; --muted: #9fb3bd; --gold: #ffc93c; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.45 Nunito, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+.phone { max-width: 480px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); display: grid; gap: 12px; align-content: start; min-height: 100%; }
+.phone h1 { font: 400 40px/1.05 'Lilita One', sans-serif; color: var(--gold); text-shadow: 0 3px 0 #8a5a00; margin: 8px 0 0; text-align: center; }
+.phone h2 { font: 400 30px/1.1 'Lilita One', sans-serif; margin: 6px 0 0; }
+.phone .tag { text-align: center; color: var(--muted); margin: 0 0 8px; }
+.phone form { display: grid; gap: 12px; }
+.phone label, .phone .label { font-weight: 800; color: var(--muted); margin: 6px 0 -4px; font-size: 15px; }
+.phone input { font: inherit; font-size: 20px; width: 100%; min-height: 56px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); padding: 10px 14px; }
+.phone input:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+.phone .code-input { font: 400 44px/1 'Lilita One', sans-serif; letter-spacing: .3em; text-align: center; text-transform: uppercase; min-height: 76px; padding-left: .3em; }
+.phone button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.phone .btn { min-height: 52px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel); font-weight: 800; }
+.phone .btn.primary { background: var(--gold); color: #2b1c00; border-color: #e0a400; box-shadow: 0 4px 0 #8a5a00; }
+.phone .btn.big { min-height: 64px; font-size: 22px; }
+.phone .btn.ghost { background: none; color: var(--muted); }
+.phone .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.phone .swatch { aspect-ratio: 1; border-radius: 16px; border: 3px solid transparent; background: var(--panel); display: grid; place-items: center; padding: 0; }
+.phone .swatch[aria-checked='true'] { border-color: var(--gold); background: #3a2f0a; }
+.phone .swatch:disabled { opacity: .2; }
+.phone .room { color: var(--muted); margin: 0; }
+.phone .room b { color: var(--ink); letter-spacing: .1em; }
+.phone .busy { text-align: center; color: var(--muted); font-size: 20px; margin-top: 30px; }
+.phone .hint { color: var(--muted); margin: 0; }
+.phone .me { display: flex; gap: 14px; align-items: center; background: var(--panel); border-radius: 18px; padding: 14px; }
+.phone .me-name { font: 400 28px/1.1 'Lilita One', sans-serif; margin: 0; }
+.phone .others { display: grid; gap: 8px; margin-top: 6px; }
+.phone .other { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+.phone .other.offline { opacity: .5; }
+.phone .error { color: #ffb4ad; background: #4a1a17; border-radius: 12px; padding: 10px 12px; font-weight: 700; margin: 0; }
+.phone .warn { color: #ffe3a3; background: #4a3a10; border-radius: 12px; padding: 10px 12px; font-weight: 700; margin: 0; }
