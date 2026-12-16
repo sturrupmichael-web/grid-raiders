@@ -4,9 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Grid Raiders</title>
+    <meta name="claude:search" content="Grid Raiders hot-seat prototype: a simultaneous-turn treasure raiding board game on a 9x9 grid. Players secretly pick move, attack, guard or set trap, then every order resolves at once in an animated reveal with clashes, knockbacks, traps and coins. Like a tiny, fast Diplomacy party game." />
   </head>
   <body>
-    <div id="app"></div>
+    <header>
+      <h1>Grid Raiders</h1>
+      <span class="round" id="round"></span>
+      <span class="spacer"></span>
+      <div class="setup">
+        <select id="playerCount" aria-label="Players">
+          <option value="2">2 players</option>
+          <option value="3">3 players</option>
+          <option value="4">4 players</option>
+        </select>
+        <select id="roundCount" aria-label="Rounds">
+          <option value="6">6 rounds</option>
+          <option value="12" selected>12 rounds</option>
+          <option value="20">20 rounds</option>
+        </select>
+        <button class="btn" id="newGame">New game</button>
+      </div>
+    </header>
+    <main>
+      <div class="board">
+        <canvas id="board" aria-label="Game map"></canvas>
+        <div class="banner" id="banner"></div>
+      </div>
+      <aside>
+        <div class="card"><div class="players" id="players"></div></div>
+        <div class="card" id="plan"></div>
+        <div class="card">
+          <h2>Round log</h2>
+          <div class="log" id="log"></div>
+          <label class="check"><input type="checkbox" id="privacy" /> Pass-the-device screens between players</label>
+          <label class="check"><input type="checkbox" id="showTraps" /> Show hidden traps (testing only)</label>
+        </div>
+      </aside>
+    </main>
+    <div class="overlay" id="overlay" hidden></div>
     <script type="module" src="./src/host/main.ts"></script>
   </body>
 </html>

@@ -24,6 +24,7 @@ export interface Theme {
     watchScreen: string;
     autoGuard: string;
     events: {
+      reveal: string;
       clash: string;
       bounce: string;
       blocked: string;
@@ -58,6 +59,7 @@ export const treasureTheme: Theme = {
     watchScreen: 'Watch the big screen!',
     autoGuard: 'Too slow! You guarded by default.',
     events: {
+      reveal: 'Reveal!',
       clash: 'CLASH!',
       bounce: 'Knocked back!',
       blocked: 'Blocked!',
